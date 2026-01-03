@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
+import Header from "./_components/header/header";
+import Logout from "./_components/logout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +30,12 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        {/* <Logout /> */}
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          {children}
+          <Toaster />
+        </div>
       </body>
     </html>
   );
